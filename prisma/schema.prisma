@@ -1,0 +1,36 @@
+// ── Prisma Schema ─────────────────────────────────────────────────────────
+// Database: SQLite (zero-config, file-based)
+// Run `npx prisma db push` after changes
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  courses   Course[]
+}
+
+model Course {
+  id              String   @id @default(cuid())
+  userId          String
+  title           String
+  topic           String
+  difficulty      String
+  summary         String
+  tags            String   // JSON string array
+  lessonPlan      String   // JSON blob
+  quiz            String   // JSON blob
+  validationScore Int
+  createdAt       DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
